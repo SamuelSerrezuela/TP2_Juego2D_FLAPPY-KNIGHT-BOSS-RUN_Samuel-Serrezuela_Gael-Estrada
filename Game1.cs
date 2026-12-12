@@ -240,31 +240,38 @@ namespace Juego
             DibujarRectangulo(new Rectangle(20, 20, Math.Max(0, _jugador.Vida * 16), 18),
                 Color.LimeGreen);
 
-            // Progreso de rondas: 4 cuadritos, los completados en dorado.
-            for (int i = 0; i < GestorRondas.RondasPorNivel; i++)
-            {
-                bool hecha = i < _rondas.RondaActual - 1 || _rondas.NivelCompletado;
-                bool actual = i == _rondas.RondaActual - 1 && !_rondas.NivelCompletado;
-                DibujarRectangulo(new Rectangle(20 + i * 22, 48, 18, 8),
-                    hecha ? Color.Gold : (actual ? Color.SteelBlue : Color.Gray));
-            }
-
-            // Recarga del dash (cian = listo).
-            DibujarRectangulo(new Rectangle(20, 62, 88, 6), Color.Black);
-            DibujarRectangulo(new Rectangle(20, 62, (int)(88 * _jugador.DashProgreso), 6),
-                _jugador.DashProgreso >= 1f ? Color.Cyan : Color.SteelBlue);
-
-            // Mensajes visuales sencillos. Enter reinicia si perdiste.
+          
+            // Pantalla de Game Over.
             if (_estado == "Perdiste")
             {
-                DibujarRectangulo(new Rectangle(260, 190, 440, 120), Color.DarkRed);
-                DibujarRectangulo(new Rectangle(290, 220, 380, 12), Color.White);
+                DibujarRectangulo(new Rectangle(0, 0, 960, 540),
+                    new Color(20, 15, 20));
+
+                DibujarRectangulo(new Rectangle(260, 170, 440, 200),
+                    Color.DarkRed);
+
+                DibujarRectangulo(new Rectangle(330, 220, 300, 15),
+                    Color.White);
+
+                DibujarRectangulo(new Rectangle(380, 290, 200, 10),
+                    Color.White);
             }
+            // Pantalla de victoria.
             else if (_estado == "Ganaste")
             {
-                DibujarRectangulo(new Rectangle(260, 190, 440, 120), Color.DarkGreen);
-                DibujarRectangulo(new Rectangle(340, 255, 280, 12), Color.White);
+                DibujarRectangulo(new Rectangle(0, 0, 960, 540),
+                    new Color(15, 25, 20));
+
+                DibujarRectangulo(new Rectangle(260, 170, 440, 200),
+                    Color.DarkGreen);
+
+                DibujarRectangulo(new Rectangle(330, 220, 300, 15),
+                    Color.Gold);
+
+                DibujarRectangulo(new Rectangle(380, 290, 200, 10),
+                    Color.White);
             }
+
 
             _spriteBatch.End();
             base.Draw(gameTime);
